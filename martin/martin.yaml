@@ -1,0 +1,17 @@
+keep_alive: 75
+
+postgres:
+  connection_string: "${DATABASE_URL}"
+  auto_publish:
+    from_schemas:
+      - gis_ref
+      - gis_y2022
+      - gis_y2014
+      - gis_y2000
+      - tiles
+    tables:
+      source_id_format: "{schema}.{table}"
+    functions:
+      source_id_format: "{schema}.{function}"
+
+web_ui: enable-for-all
